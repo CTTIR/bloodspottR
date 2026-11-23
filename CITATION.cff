@@ -4,7 +4,7 @@ type: software
 title: 'bloodspottR: Calibrated Histology Burden and Erythrocyte Profile Analysis'
 authors:
 - family-names: 'Heller'
-  given-names: 'Raban'
+  given-names: 'R.'
   affiliation: Ulm University
 version: 0.2.0
 doi: 10.5281/zenodo.24426406
