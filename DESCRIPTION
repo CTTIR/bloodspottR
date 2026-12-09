@@ -2,12 +2,12 @@ Package: bloodspottR
 Title: Calibrated Histology Burden and Erythrocyte Profile Analysis
 Version: 0.2.0
 Authors@R: c(
-    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"),
-      comment = c(affiliation = "Ulm University")),
+    person("Marco", "Mannes", role = "aut"),
     person("Anke", "Schultze", role = "aut"),
     person("Andreas", "Bauer", role = "aut"),
     person("Gerhard", "Achatz", role = "aut"),
-    person("Marco", "Mannes", role = "aut")
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"),
+      comment = c(affiliation = "Ulm University"))
   )
 Description: Provides tools for physically calibrated histology burden
  summaries, explicit measurement-area accounting, and tissue-aware spatial
