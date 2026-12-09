@@ -6,6 +6,14 @@ authors:
 - family-names: 'Heller'
   given-names: 'R.'
   affiliation: Ulm University
+- family-names: Schultze
+  given-names: Anke
+- family-names: Bauer
+  given-names: Andreas
+- family-names: Achatz
+  given-names: Gerhard
+- family-names: Mannes
+  given-names: Marco
 version: 0.2.0
 doi: 10.5281/zenodo.24426406
 repository-code: https://github.com/CTTIR/bloodspottR
