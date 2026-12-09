@@ -46,11 +46,15 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+\strong{Maintainer}: R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University) [copyright holder]
 
 Authors:
 \itemize{
-  \item R. Heller \email{raban.heller@uni-ulm.de} [copyright holder]
+  \item R. Heller \email{raban.heller@uni-ulm.de} (affiliation: Ulm University) [copyright holder]
+  \item Anke Schultze
+  \item Andreas Bauer
+  \item Gerhard Achatz
+  \item Marco Mannes
 }
 
 }
