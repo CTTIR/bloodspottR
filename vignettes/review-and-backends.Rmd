@@ -42,10 +42,11 @@ library(bloodspottR)
 
 ## Freeze the review pool
 
-A review queue binds each image to its parent and SHA-256 checksum. Its default
-budget is 50 images. Sampling is reproducible and preserves the caller's random
-state. The caller must define the sampling pool and explain how it was obtained;
-a bounded queue does not establish that examples represent all slides.
+In the review queue, each image is linked to its parent and SHA-256 checksum.
+The default review budget is 50 images. Sampling is reproducible and preserves
+the caller's random state. The caller must define the sampling pool and
+explain how it was obtained; a bounded queue does not establish that examples
+represent all slides.
 
 ```{r queue}
 work <- tempfile("review-example-")
@@ -107,11 +108,12 @@ A successful worker writes `result.json` with this structure:
 
 Artefacts must be regular files beneath the staging directory. Absolute paths,
 traversal, symbolic links, duplicate aliases and reserved receipt names are
-rejected. Input checksums are verified after execution. Successful output gets a
-receipt containing the exact request, settings and request hash and is published
-to a new destination. Failed or timed-out jobs do not
-publish a result directory. The executable is trusted code: the subprocess
-protocol is not a security sandbox or a rollback mechanism for worker side effects.
+rejected. Input checksums are verified after execution. On successful
+execution, the output is published to a new destination with a receipt
+documenting the exact request, settings and request hash. Failed or timed-out
+jobs do not publish a result directory. The executable is trusted code: the
+subprocess protocol is not a security sandbox or a rollback mechanism for
+worker side effects.
 
 Execution requires `processx` and `ps`. Ancestry is observed while the worker runs;
 recorded process handles include creation times to avoid targeting reused process

@@ -42,11 +42,12 @@ library(bloodspottR)
 
 ## Scope and measurement meaning
 
-This workflow starts with physical-slide measurements. It does not read native
-whole slides, train a DNN or validate a candidate as one erythrocyte. The reusable
-package preserves distinctions needed for those later stages: measured red area,
-spot candidates, unresolved bulk events, explicit support and provenance.
-Software validation checks contracts and arithmetic, not biological accuracy.
+Measurements obtained from physical slides form the starting point of the
+analysis. The workflow does not read native whole slides, train a DNN or
+validate a candidate as one erythrocyte. The reusable package preserves
+distinctions needed for those later stages: measured red area, spot
+candidates, unresolved bulk events, explicit support and provenance. Software
+validation checks contracts and arithmetic, not biological accuracy.
 
 The examples use deterministic **synthetic** data. One record is deliberately
 missing signal measurements and another has zero measured tissue support.
@@ -79,10 +80,11 @@ is.na(by_organ$red_percent[by_organ$organ == "Spleen"])
 ```
 
 The spleen summary is missing because one contributing measurement is missing.
-It would be misleading to silently sum only its known values while retaining the
-full tissue denominator. A true zero numerator on positive support is zero;
-zero or unknown support gives a missing rate. Excluding incomplete or compromised
-slides requires a declared analysis decision and a retained membership record.
+It would be misleading to silently sum only its known values while retaining
+the full tissue denominator. For positive support, a true zero numerator
+yields a rate of zero. If support is zero or unknown, the rate is missing.
+Excluding incomplete or compromised slides requires a declared analysis
+decision and a retained membership record.
 
 Group jointly by tissue and the supplied quality strata:
 
@@ -119,10 +121,10 @@ accepts that format as well as the historical `rows` format.
 
 ## Compare runs on declared common support
 
-Equal slide IDs alone do not prove equal measurement support. Here both runs
-explicitly reference the same synthetic support identity, so paired changes can
-be computed. Without matching support, `support = "common"` fails; the union
-view preserves unmatched records with unverifiable differences missing.
+Equal slide IDs alone do not prove equal measurement support. Paired changes
+can be calculated because both runs explicitly reference the same synthetic
+support identity. Without matching support, `support = "common"` fails; the
+union view preserves unmatched records with unverifiable differences missing.
 
 ```{r compare}
 first <- results

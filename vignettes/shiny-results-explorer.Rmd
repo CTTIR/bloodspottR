@@ -42,9 +42,9 @@ library(bloodspottR)
 ## Start a local explorer
 
 Install the optional **shiny** package, then run one of these commands in an
-interactive R session. The first starts empty; loading the demonstration is an
-explicit action. The second opens deterministic synthetic measurements and keeps
-the demonstration label visible.
+interactive R session. The first command opens an empty application. The
+demonstration must be loaded separately. The second opens deterministic
+synthetic measurements and keeps the demonstration label visible.
 
 ```{r launch, eval=FALSE}
 bs_app()
@@ -199,9 +199,10 @@ metadata round-tripping is required.
 
 ## Interpret the four cards
 
-The cards show selected slide count, summed tissue area, pooled red-positive
-percentage and pooled candidate density. Rates divide summed numerators by
-summed support. They do not average percentages across slides.
+The cards summarise the number of selected slides, the total tissue area, the
+pooled red-positive percentage and the pooled candidate density. Rates divide
+summed numerators by summed support. They do not average percentages across
+slides.
 
 For the two liver slides above, the red-positive percentage is
 `100 * (0.1 + 0) / (1 + 9) = 1%`, and the candidate density is
@@ -247,10 +248,11 @@ negative control. Filtering changes descriptive support and must be recorded if
 used for a report. Biological replication, animal-level inference and validation
 require a separate study design.
 
-The app is intended for a local R session. If you deploy it to a server, uploads
-are sent to that server; “local session” is not a confidentiality guarantee for a
-hosted deployment. Authentication, access control and retention policies belong
-to the hosting environment. Uploaded CSV/JSON is parsed as data, not executed.
+The app is intended for a local R session. In a hosted deployment, uploaded
+data are transmitted to the server. The term “local session” does not
+guarantee confidentiality in this setting. Authentication, access control and
+retention policies belong to the hosting environment. Uploaded CSV/JSON is
+parsed as data, not executed.
 
 ```{r viewer-cleanup, include=FALSE}
 unlink(demo$directory, recursive = TRUE)

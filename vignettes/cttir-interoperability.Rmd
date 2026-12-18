@@ -42,11 +42,12 @@ library(bloodspottR)
 
 ## Reuse without hidden execution
 
-bloodspottR owns the histology workflow, calibrated burden summaries and event
-semantics. Packages elsewhere in the suite own their respective image, annotation,
-segmentation, spatial, cell-data or reporting facilities. A source inventory
-records available package identities and exports. Presence in that inventory is not a promise that every package has been installed,
-invoked or qualified end to end.
+The histology workflow, calibrated burden summaries and event semantics are
+defined in bloodspottR. Other packages in the suite provide the corresponding
+image, annotation, segmentation, spatial, cell-data or reporting facilities. A
+source inventory records available package identities and exports. Presence in
+that inventory is not a promise that every package has been installed, invoked
+or qualified end to end.
 
 The inventory reads immediate child package metadata and literal namespace
 exports. It does not load packages, execute their source, install dependencies or
@@ -81,11 +82,12 @@ backends with representative inputs.
 
 ## Calibrated event exchange with cellspecR
 
-The implemented `bs_as_cellspec()` adapter exchanges candidate centres and image
-metadata. A physical slide becomes `sample_id`; no animal or treatment assignment
-is inferred. `event_id` becomes `cell_id` for schema compatibility while
-`object_type = "event_candidate"` and provenance preserve its actual meaning.
-It supplies neither invented cell boundaries nor intensity measurements.
+The implemented `bs_as_cellspec()` adapter exchanges candidate centres and
+image metadata. The physical slide defines `sample_id`. No animal or treatment
+assignment is inferred. `event_id` becomes `cell_id` for schema compatibility
+while `object_type = "event_candidate"` and provenance preserve its actual
+meaning. It supplies neither invented cell boundaries nor intensity
+measurements.
 
 ```{r calibrated-events}
 images <- data.frame(
