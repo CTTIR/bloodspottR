@@ -19,33 +19,39 @@ r_script <- function(code, dir = tempfile("bloodspottr-script-")) {
 process_tree <- function(children = 1L, grandchildren = 0L) {
   dir <- tempfile("bloodspottr-tree-")
   dir.create(dir)
-  record <- file.path(dir, "pids")
-  ready <- file.path(dir, "ready")
-  announce <- sprintf("cat(Sys.getpid(), '\\n', sep = '', file = %s, append = TRUE)",
-                      deparse(ready))
+  # Each process publishes its own marker. Concurrent appends to a shared
+  # file can interleave PID digits or expose incomplete lines to the reader.
+  announce <- sprintf("file.create(file.path(%s, paste0('ready-', Sys.getpid())))",
+                      deparse(dir))
   spawn <- function(n, script) {
     c(announce,
       sprintf("k <- lapply(seq_len(%d), function(i)", n),
       sprintf("  processx::process$new(%s, %s))", deparse(rscript()), deparse(script)),
-      sprintf("cat(vapply(k, function(x) x$get_pid(), 1L), sep = '\\n', file = %s,",
-              deparse(record)),
-      "    append = TRUE)",
-      "Sys.sleep(30)")
+      "pids <- vapply(k, function(x) x$get_pid(), 1L)",
+      sprintf("file.create(file.path(%s, paste0('child-', pids)))", deparse(dir)),
+      "Sys.sleep(60)")
   }
   leaf <- file.path(dir, "leaf.R")
-  writeLines(c(announce, "Sys.sleep(30)"), leaf)
+  writeLines(c(announce, "Sys.sleep(60)"), leaf)
   middle <- file.path(dir, "middle.R")
   writeLines(spawn(grandchildren, leaf), middle)
   top <- file.path(dir, "top.R")
   writeLines(spawn(children, if (grandchildren > 0L) middle else leaf), top)
   root <- processx::process$new(rscript(), top)
   expected <- children * (1L + grandchildren)
-  lines <- function(path) if (file.exists(path)) readLines(path) else character()
   deadline <- Sys.time() + 30
-  while (Sys.time() < deadline &&
-         (length(lines(record)) < expected || length(lines(ready)) < expected + 1L))
+  repeat {
+    pids <- as.integer(sub("^child-", "", list.files(dir, "^child-[0-9]+$")))
+    ready <- file.path(dir, paste0("ready-", c(root$get_pid(), pids)))
+    if (length(pids) == expected && all(file.exists(ready))) break
+    if (Sys.time() >= deadline || !root$is_alive()) {
+      root$kill_tree()
+      unlink(dir, recursive = TRUE)
+      stop("The process tree did not start in time")
+    }
     Sys.sleep(0.05)
-  list(root = root, pids = as.integer(lines(record)), dir = dir)
+  }
+  list(root = root, pids = pids, dir = dir)
 }
 
 drop_tree <- function(tree) {

@@ -1,5 +1,6 @@
 ---
 title: "Scoped interoperability across the CTTIR suite"
+author: "R. Heller ([ORCID 0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742))"
 output:
   rmarkdown::html_vignette:
     toc: true
@@ -34,6 +35,8 @@ resource_files:
   <img class="cttir-vignette-logo-dark" src="figures/logo-dark.svg" alt="bloodspottR logo" width="120" height="139" />
 </div>
 <!-- cttir-vignette-logo: end -->
+
+The Zenodo DOI `10.5281/zenodo.24426406` is reserved for `bloodspottR` and will resolve after publication.
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
