@@ -47,7 +47,7 @@ process_tree <- function(children = 1L, grandchildren = 0L) {
     if (Sys.time() >= deadline || !root$is_alive()) {
       root$kill_tree()
       unlink(dir, recursive = TRUE)
-      stop("The process tree did not start in time")
+      cli::cli_abort("The process tree did not start in time.")
     }
     Sys.sleep(0.05)
   }
